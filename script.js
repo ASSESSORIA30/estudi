@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const es = {
-    demo_notice: 'PROPUESTA DE DISEÑO · NOMBRE PROVISIONAL · WEB NO PUBLICADA',
+    demo_notice: '',
     brand_sub: 'ARQUITECTURA & SERVICIOS TÉCNICOS',
     nav_services: 'Servicios', nav_method: 'Cómo trabajamos', nav_who: 'Para quién', nav_contact: 'Contacto',
     cta_budget: 'Pide presupuesto', hero_label: 'ARQUITECTURA · LLEIDA Y CATALUÑA',
@@ -34,8 +34,8 @@
     field_name: 'Nombre y apellidos *', field_email: 'Correo electrónico *', field_service: 'Servicio que necesitas *',
     field_select: 'Selecciona un servicio', field_city: 'Municipio del inmueble', field_message: 'Cuéntanos tu proyecto *',
     s1_select: 'Cambio de uso de local', s2_select: 'Reformas y ampliaciones', s3_select: 'Cédulas y certificados', s4_select: 'Inspección ITE', s5_select: 'Externalización técnica', s6_select: 'Renders 3D',
-    form_demo: 'Versión de demostración: este formulario todavía no envía datos. Hay que conectarlo al sistema de contactos y publicar los avisos legales y de privacidad.',
-    form_submit: 'Preparar solicitud', footer_desc: 'Arquitectura y servicios técnicos.<br/>Desde Lleida, para cada proyecto.',
+    form_demo: 'Responderemos a tu consulta con los datos que nos facilites. No te enviaremos publicidad por pedir presupuesto.',
+    form_submit: 'Enviar solicitud', form_phone: 'Teléfono (opcional)', form_consent: 'He leído la <a href="/privacitat.html" target="_blank" rel="noopener">política de privacidad</a> y acepto el tratamiento de los datos para responder a mi consulta.', footer_privacy: 'Privacidad', footer_legal: 'Aviso legal', footer_desc: 'Arquitectura y servicios técnicos.<br/>Desde Lleida, para cada proyecto.',
     footer_provisional: 'Marca provisional.', footer_images: 'Imágenes de referencia. No son proyectos atribuidos al estudio.', footer_up: 'Volver arriba ↑'
   };
   const originals = new Map([...document.querySelectorAll('[data-i18n]')].map(el => [el, el.innerHTML]));
@@ -91,12 +91,64 @@
     document.getElementById('contacte').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
   document.querySelectorAll('[data-pick]').forEach(button => button.addEventListener('click', () => pickService(button.dataset.pick)));
-  form.addEventListener('submit', event => {
+  const startedAt = Date.now();
+  const started = document.getElementById('form-started-at');
+  started.value = String(startedAt);
+  let sending = false;
+  let attemptId = null;
+  let attemptFingerprint = null;
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
-    feedback.textContent = language === 'es'
-      ? 'Esta es una demostración: tus datos no se han enviado ni guardado. Conectaremos el formulario antes de publicar la web.'
-      : 'Aquesta és una demostració: les teves dades no s’han enviat ni desat. Connectarem el formulari abans de publicar la web.';
+    if (sending || !form.reportValidity()) return;
+    const values = Object.fromEntries(new FormData(form).entries());
+    const fingerprint = JSON.stringify([values.name, values.email, values.phone, values.service, values.city, values.message]);
+    if (fingerprint !== attemptFingerprint || !attemptId) {
+      attemptFingerprint = fingerprint;
+      attemptId = crypto.randomUUID();
+    }
+    const button = form.querySelector('button[type="submit"]');
+    const label = button.querySelector('[data-i18n="form_submit"]');
+    const originalLabel = label.textContent;
+    sending = true;
+    button.disabled = true;
+    label.textContent = language === 'es' ? 'Enviando…' : 'Enviant…';
+    feedback.textContent = '';
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({
+          name: String(values.name || ''),
+          email: String(values.email || ''),
+          phone: String(values.phone || ''),
+          service: String(values.service || ''),
+          city: String(values.city || ''),
+          message: String(values.message || ''),
+          website: String(values.website || ''),
+          startedAt,
+          consent: values.consent === 'on',
+          lang: language,
+          requestId: attemptId
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.delivered !== true) throw new Error(result.error || 'failed');
+      feedback.textContent = language === 'es'
+        ? 'Solicitud enviada correctamente. Referencia: ' + result.reference + '. Nos pondremos en contacto contigo.'
+        : 'Sol·licitud enviada correctament. Referència: ' + result.reference + '. Ens posarem en contacte amb tu.';
+      form.reset();
+      started.value = String(Date.now());
+      attemptId = null;
+      attemptFingerprint = null;
+    } catch {
+      feedback.textContent = language === 'es'
+        ? 'No se ha podido enviar. Inténtalo otra vez o escribe a info@modulardom.com.'
+        : 'No s’ha pogut enviar. Torna-ho a provar o escriu a info@modulardom.com.';
+    } finally {
+      sending = false;
+      button.disabled = false;
+      label.textContent = originalLabel;
+    }
   });
   const params = new URLSearchParams(location.search);
   updateLanguage(params.get('lang') === 'es' ? 'es' : 'ca', false);
