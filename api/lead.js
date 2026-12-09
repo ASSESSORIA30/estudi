@@ -9,6 +9,7 @@ const SERVICES = Object.freeze({
   externalitzacio: "Suport extern a despatxos d'arquitectura",
   renders: 'Renders 3D i visualització arquitectònica'
 });
+const validMessage = (v) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= 2000 && !/[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]/.test(v);
 const validLine = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= max && !/[\x00-\x1f]/.test(v);
 const reply = (res, status, value) => res.status(status).setHeader('Cache-Control', 'no-store').json(value);
 
@@ -24,7 +25,7 @@ module.exports = async function handler(req, res) {
   // Honeypot and elapsed time discourage bots; final rate limits are persistent on CRM.
   if (b.website || !Number.isFinite(b.startedAt) || Date.now() - b.startedAt < 2500 || Date.now() - b.startedAt > 6 * 60 * 60 * 1000) return reply(res, 400, {error:'invalid'});
   if (b.consent !== true || !validLine(b.name, 120) || !validLine(b.email, 254) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) ||
-    !validLine(b.message, 2000) || !Object.hasOwn(SERVICES, b.service) ||
+    !validMessage(b.message) || !Object.hasOwn(SERVICES, b.service) ||
     (b.city && !validLine(b.city, 120)) || (b.phone && (!validLine(b.phone, 40) || b.phone.replace(/\D/g,'').length < 9)) ||
     !['ca','es'].includes(b.lang) || !/^[0-9a-f-]{36}$/.test(b.requestId || '')) return reply(res, 422, {error:'validation'});
   const url = process.env.CRM_LEAD_URL;
