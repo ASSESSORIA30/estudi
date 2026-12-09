@@ -1,5 +1,5 @@
 // Vercel Node.js Function: public form -> signed CRM lead intake. No secrets reach browsers.
-const { createHash, createHmac, randomBytes } = require('node:crypto');
+const { createHash, createHmac } = require('node:crypto');
 
 const SERVICES = Object.freeze({
   'canvis-us': "Canvi d'ús de local a habitatge",
@@ -32,7 +32,7 @@ module.exports = async function handler(req, res) {
   if (process.env.CRM_LEADS_ENABLED !== 'true' || !url || !secret || secret.length < 32) return reply(res, 503, {error:'unavailable'});
   if (url !== 'https://crm.modulardom.com/api/web/leads') return reply(res, 503, {error:'configuration'});
   const now = new Date();
-  const reference = 'W' + now.toISOString().slice(2,10).replace(/-/g,'') + '-' + randomBytes(2).toString('hex').toUpperCase();
+  const reference = 'W' + now.toISOString().slice(2,10).replace(/-/g,'') + '-' + b.requestId.replace(/-/g,'').slice(0,4).toUpperCase();
   const notes = "[L'ESTUDI · ARQUITECTURA]\\nServei: " + SERVICES[b.service] +
     "\\nCodi de servei: " + b.service + "\\nPetició: " + b.message.trim();
   const lead = {
