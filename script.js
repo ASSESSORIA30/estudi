@@ -91,7 +91,7 @@
     document.getElementById('contacte').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
   document.querySelectorAll('[data-pick]').forEach(button => button.addEventListener('click', () => pickService(button.dataset.pick)));
-  const startedAt = Date.now();
+  let startedAt = Date.now();
   const started = document.getElementById('form-started-at');
   started.value = String(startedAt);
   let sending = false;
@@ -137,7 +137,8 @@
         ? 'Solicitud enviada correctamente. Referencia: ' + result.reference + '. Nos pondremos en contacto contigo.'
         : 'Sol·licitud enviada correctament. Referència: ' + result.reference + '. Ens posarem en contacte amb tu.';
       form.reset();
-      started.value = String(Date.now());
+      startedAt = Date.now();
+      started.value = String(startedAt);
       attemptId = null;
       attemptFingerprint = null;
     } catch {
