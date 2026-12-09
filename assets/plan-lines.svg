@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="820" viewBox="0 0 940 820">
+<rect width="940" height="820" fill="#e5e0d6"/>
+<g fill="none" stroke="#9b9385" stroke-width="2" opacity=".7">
+<path d="M90 110 H820 V710 H90Z M123 143 H786 V676 H123Z"/>
+<path d="M125 338 H784 M355 143 V676 M562 338 V676 M562 510 H785 M355 510 H562"/>
+<path d="M122 485 H355 M215 338 V486"/>
+<path d="M130 343 A82 82 0 0 1 211 424" stroke-dasharray="5 5"/>
+<path d="M355 408 A100 100 0 0 1 455 508" stroke-dasharray="5 5"/>
+<path d="M563 339 A80 80 0 0 1 643 419" stroke-dasharray="5 5"/>
+<path d="M85 76 H825 M56 110 V710 M846 110 V710" stroke-width="1"/>
+<path d="M125 95 V60 M355 95 V60 M562 95 V60 M785 95 V60 M71 143 H41 M71 338 H41 M71 510 H41 M71 676 H41" stroke-width="1"/>
+<circle cx="455" cy="214" r="45"/><circle cx="455" cy="214" r="25"/><rect x="170" y="550" width="138" height="75" rx="2"/><rect x="600" y="547" width="139" height="89" rx="2"/>
+</g>
+<g fill="#91897c" font-family="Arial" font-size="13" letter-spacing="3"><text x="160" y="295">ESTAR</text><text x="390" y="450">CUINA</text><text x="624" y="473">HABITACIÓ</text><text x="612" y="300">ESTUDI</text><text x="170" y="637">ACCÉS</text></g>
+<g fill="none" stroke="#b45b3e" stroke-width="2" opacity=".9"><path d="M327 132 H573 V316 H327Z" stroke-dasharray="5 7"/><path d="M555 315 L575 337 M555 337 L575 315"/></g>
+</svg>

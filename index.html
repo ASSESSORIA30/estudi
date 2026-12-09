@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#f3f0e9"/>
+  <meta name="description" content="L'ESTUDI. Arquitectura i serveis tècnics a Lleida: canvis d'ús, reformes, cèdules, certificats energètics, ITE, suport tècnic i renders 3D."/>
+  <title>L'ESTUDI — Arquitectura i serveis tècnics</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/><link rel="stylesheet" href="premium.css"/>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Salta al contingut</a>
+  <div class="announcement" aria-label="Avís de demostració"><span class="announcement-dot"></span><span data-i18n="demo_notice">PROPOSTA DE DISSENY · NOM PROVISIONAL · WEB NO PUBLICADA</span></div>
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="L'Estudi, torna a l'inici">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M8 8V33H34" stroke="currentColor" stroke-width="3.5"/><path d="M18 8V24H34" stroke="currentColor" stroke-width="1.5"/><circle cx="34" cy="8" r="3" fill="#b76549"/></svg></span>
+        <span class="brand-name">L'ESTUDI<span class="brand-period">.</span><small data-i18n="brand_sub">ARQUITECTURA & SERVEIS TÈCNICS</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegació principal">
+        <a href="#serveis" data-i18n="nav_services">Serveis</a>
+        <a href="#metode" data-i18n="nav_method">Com treballem</a>
+        <a href="#per-a-qui" data-i18n="nav_who">Per a qui</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Idioma" role="group">
+          <button type="button" class="lang-btn is-active" data-lang="ca" aria-pressed="true">CA</button><span class="lang-separator">/</span><button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="header-cta" href="#contacte"><span data-i18n="cta_budget">Demana pressupost</span> <span aria-hidden="true">↗</span></a>
+        <button type="button" class="mobile-toggle" aria-label="Obre el menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navegació mòbil" hidden>
+      <a href="#serveis" data-i18n="nav_services">Serveis</a><a href="#metode" data-i18n="nav_method">Com treballem</a><a href="#per-a-qui" data-i18n="nav_who">Per a qui</a><a href="#contacte" data-i18n="nav_contact">Contacte</a>
+    </nav>
+  </header>
+
+  <main id="principal">
+    <section class="immersive-hero" id="experiencia" aria-labelledby="hero-title">
+      <img class="scene-poster" id="scene-poster" src="./casa-real.webp" width="1536" height="1024" alt="Habitatge contemporani de línies netes, visualització conceptual" fetchpriority="high" decoding="async"/>
+      <img class="source-digital" id="digital-image" src="./casa-digital.webp" width="1536" height="1024" alt="" aria-hidden="true" decoding="async"/>
+      <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true"></canvas>
+      <div class="scene-scrim" aria-hidden="true"></div><div class="scene-frame" aria-hidden="true"></div>
+      <div class="immersive-inner container">
+        <p class="hero-kicker"><span class="mini-line"></span> ESTUDI D’ARQUITECTURA <span class="kicker-secondary">/ LLEIDA · CATALUNYA</span></p>
+        <h1 id="hero-title"><span>REPENSEM</span><span>ELS <i>ESPAIS.</i></span></h1>
+        <p class="immersive-lead">Una nova mirada per a cada immoble. Projectes, reformes i solucions tècniques amb criteri arquitectònic.</p>
+        <div class="immersive-actions"><a href="#serveis" class="hero-primary">EXPLORA ELS SERVEIS <span>↗</span></a><a href="#contacte" class="hero-secondary">EXPLICA’NS EL TEU PROJECTE <span>↗</span></a></div>
+        <div class="scene-caption"><span>01 — DE L'ESPAI REAL AL PROJECTE</span><span class="scene-instruction">MOU EL CURSOR PER DESCOBRIR L'ALTRA DIMENSIÓ</span></div>
+      </div>
+      <div class="reveal-controls" role="group" aria-label="Visualització de l'arquitectura"><span class="reveal-status"><span class="status-pulse"></span><span id="rail-state">ESPAI REAL ⇄ VISIÓ DIGITAL</span></span><button id="button-reveal" type="button" class="mode-button active" aria-pressed="true">EXPLORA</button><button id="button-full" type="button" class="mode-button" aria-pressed="false">VISIÓ DIGITAL</button><button id="button-pause" type="button" class="pause-button" aria-label="Pausar animació" aria-pressed="false">Ⅱ</button><span id="hero-status" class="sr-only" role="status" aria-live="polite">Carregant visualització…</span></div>
+    </section>
+
+    <section class="service-ticker" aria-label="Àrees de servei"><div class="service-ticker-track" aria-hidden="true"><span>CANVIS D'ÚS</span><i>✳</i><span>REFORMES</span><i>✳</i><span>CERTIFICATS</span><i>✳</i><span>ITE</span><i>✳</i><span>SUPORT A ESTUDIS</span><i>✳</i><span>RENDERS 3D</span><i>✳</i><span>CANVIS D'ÚS</span><i>✳</i><span>REFORMES</span><i>✳</i><span>CERTIFICATS</span><i>✳</i></div></section>
+
+    <section class="services section-spacing" id="serveis" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading"><div class="section-label"><span class="section-number">01 /</span><span data-i18n="services_eyebrow">QUÈ PODEM FER PER TU</span></div><div><h2 id="services-title" data-i18n="services_title">Tot el que un espai<br/>necessita per avançar.</h2><p data-i18n="services_desc">Una visió arquitectònica completa, des de la primera consulta fins a la documentació final.</p></div></div>
+        <div class="services-grid">
+          <article class="service-card service-featured" id="canvis-us" data-service="canvis-us">
+            <div class="feature-image" role="img" aria-label="Plànol arquitectònic conceptual"></div>
+            <div class="featured-content"><div class="card-head"><span>01 / 06</span><span class="card-category" data-i18n="cat_projects">PROJECTES</span></div><div class="card-footer"><div><h3 data-i18n="s1_title">Canvis d'ús de<br/>local a habitatge</h3><p data-i18n="s1_desc">Estudi de viabilitat urbanística, projecte i suport en la tramitació.</p></div><button class="circle-arrow" type="button" data-pick="canvis-us" aria-label="Consultar canvis d'ús">↗</button></div></div>
+          </article>
+          <article class="service-card service-regular" data-service="reformes">
+            <div class="card-head"><span>02 / 06</span><span class="card-category" data-i18n="cat_projects">PROJECTES</span></div><div class="card-art card-art-plan"><svg viewBox="0 0 240 180" fill="none" aria-hidden="true"><path d="M25 25H205V155H25V25Z M25 85H205 M90 25V155 M152 85V155" stroke="currentColor" stroke-width="1"/><path d="M90 85a39 39 0 0139 39 M152 85a34 34 0 0134 34" stroke="currentColor" stroke-dasharray="3 4"/><path d="M25 15H205 M15 25V155" stroke="currentColor" stroke-width=".6"/></svg></div><h3 data-i18n="s2_title">Reformes i<br/>ampliacions</h3><p data-i18n="s2_desc">Projectes de reforma, redistribucions i ampliacions adaptats a cada immoble.</p><button class="card-text-link" type="button" data-pick="reformes"><span data-i18n="discover_service">Consultar servei</span> ↗</button>
+          </article>
+          <article class="service-card service-regular accent-card" data-service="certificats">
+            <div class="card-head"><span>03 / 06</span><span class="card-category" data-i18n="cat_certificates">CERTIFICACIONS</span></div><div class="card-art card-art-certificate"><svg viewBox="0 0 240 180" fill="none" aria-hidden="true"><rect x="55" y="12" width="130" height="155" stroke="currentColor"/><path d="M78 52H160 M78 72H160 M78 91H137 M78 118H121" stroke="currentColor" stroke-width="1"/><circle cx="160" cy="131" r="17" stroke="currentColor"/><path d="M152 130l5 5 10-12" stroke="currentColor"/></svg></div><h3 data-i18n="s3_title">Cèdules i certificats<br/>energètics</h3><p data-i18n="s3_desc">Inspeccions, documentació i tramitació de certificats per a immobles.</p><button class="card-text-link" type="button" data-pick="certificats"><span data-i18n="discover_service">Consultar servei</span> ↗</button>
+          </article>
+          <article class="service-card service-regular" data-service="ite">
+            <div class="card-head"><span>04 / 06</span><span class="card-category" data-i18n="cat_inspections">INSPECCIONS</span></div><div class="card-art card-art-ite"><svg viewBox="0 0 240 180" fill="none" aria-hidden="true"><path d="M55 150V52H182V150 M70 52V18H168V52 M76 77H99V102H76Z M114 77H137V102H114Z M150 77H173V102H150Z M76 115H99V140H76Z M114 115H137V140H114Z M150 115H173V140H150Z" stroke="currentColor" stroke-width="1"/><path d="M42 150H196" stroke="currentColor"/></svg></div><h3 data-i18n="s4_title">Inspeccions tècniques<br/>d'edificis (ITE)</h3><p data-i18n="s4_desc">Avaluació de l'estat dels edificis i preparació dels informes tècnics.</p><button class="card-text-link" type="button" data-pick="ite"><span data-i18n="discover_service">Consultar servei</span> ↗</button>
+          </article>
+          <article class="service-card service-regular dark-card" data-service="externalitzacio">
+            <div class="card-head"><span>05 / 06</span><span class="card-category" data-i18n="cat_professionals">PROFESSIONALS</span></div><div class="card-art card-art-grid"><svg viewBox="0 0 240 180" fill="none" aria-hidden="true"><path d="M46 35H182V153H46Z M76 35V153 M110 35V153 M145 35V153 M46 67H182 M46 99H182 M46 131H182" stroke="currentColor" stroke-width=".7"/><path d="M46 131L110 67L182 99" stroke="currentColor" stroke-width="2.5"/><circle cx="46" cy="131" r="5" fill="currentColor"/><circle cx="110" cy="67" r="5" fill="currentColor"/><circle cx="182" cy="99" r="5" fill="currentColor"/></svg></div><h3 data-i18n="s5_title">Suport extern a<br/>estudis d'arquitectura</h3><p data-i18n="s5_desc">Dibuix tècnic, modelatge BIM, amidaments i documentació per a altres equips.</p><button class="card-text-link" type="button" data-pick="externalitzacio"><span data-i18n="discover_service">Consultar servei</span> ↗</button>
+          </article>
+          <article class="service-card service-wide" data-service="renders"><div class="wide-visual" role="img" aria-label="Visualització conceptual d'un espai interior"></div><div class="wide-content"><div class="card-head"><span>06 / 06</span><span class="card-category" data-i18n="cat_visual">VISUALITZACIÓ</span></div><div><h3 data-i18n="s6_title">Renders 3D i visualització<br/>arquitectònica</h3><p data-i18n="s6_desc">Imatges realistes i representacions 3D per comunicar, presentar i comercialitzar projectes.</p></div><button class="card-text-link" type="button" data-pick="renders"><span data-i18n="discover_service">Consultar servei</span> ↗</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement" aria-labelledby="statement-title"><div class="statement-bg" aria-hidden="true"></div><div class="container statement-content"><span class="statement-label" data-i18n="statement_label">PENSEM MÉS ENLLÀ DEL PLÀNOL</span><h2 id="statement-title"><span data-i18n="statement_1">Una bona decisió</span><br/><em data-i18n="statement_2">canvia tot l'espai.</em></h2><a href="#contacte" class="statement-link"><span data-i18n="statement_cta">Tens una idea? Parlem-ne</span> ↗</a></div></section>
+
+    <section class="method section-spacing" id="metode" aria-labelledby="method-title"><div class="container"><div class="section-heading compact-heading"><div class="section-label"><span class="section-number">02 /</span><span data-i18n="method_eyebrow">EL NOSTRE PROCÉS</span></div><div><h2 id="method-title" data-i18n="method_title">Clar des del primer dia.</h2><p data-i18n="method_desc">Un procés senzill perquè sàpigues què necessita el teu immoble i quin és el següent pas.</p></div></div>
+    <div class="steps"><div class="step"><span class="step-index">01</span><div><h3 data-i18n="step1_title">Ens expliques el cas</h3><p data-i18n="step1_desc">Ens envies la ubicació, fotografies o documentació disponible.</p></div><span class="step-symbol">↗</span></div><div class="step"><span class="step-index">02</span><div><h3 data-i18n="step2_title">Ho estudiem i pressupostem</h3><p data-i18n="step2_desc">Revisem la informació i definim l'abast de la feina i els honoraris.</p></div><span class="step-symbol">↗</span></div><div class="step"><span class="step-index">03</span><div><h3 data-i18n="step3_title">Desenvolupem la solució</h3><p data-i18n="step3_desc">Preparem el projecte, informe o certificat i gestionem els passos acordats.</p></div><span class="step-symbol">↗</span></div></div></div></section>
+
+    <section class="audience section-spacing" id="per-a-qui" aria-labelledby="audience-title"><div class="container"><div class="section-heading compact-heading"><div class="section-label"><span class="section-number">03 /</span><span data-i18n="audience_eyebrow">PER A QUI TREBALLEM</span></div><div><h2 id="audience-title" data-i18n="audience_title">Un estudi. Moltes maneres<br/>de col·laborar.</h2></div></div>
+      <div class="audience-grid"><div class="audience-box"><span class="audience-icon">↗</span><h3 data-i18n="a1_title">Particulars i propietaris</h3><p data-i18n="a1_desc">Per transformar, reformar o posar en regla un habitatge o local.</p></div><div class="audience-box"><span class="audience-icon">◫</span><h3 data-i18n="a2_title">Immobiliàries i administradors</h3><p data-i18n="a2_desc">Per resoldre necessitats tècniques amb rapidesa i un interlocutor únic.</p></div><div class="audience-box"><span class="audience-icon">⌁</span><h3 data-i18n="a3_title">Arquitectes i constructores</h3><p data-i18n="a3_desc">Per reforçar equips de projecte i fer més àgil la producció tècnica.</p></div></div></div></section>
+
+    <section class="contact" id="contacte" aria-labelledby="contact-title"><div class="container contact-grid"><div class="contact-copy"><div class="section-label contact-label"><span class="section-number">04 /</span><span data-i18n="contact_eyebrow">COMENCEM?</span></div><h2 id="contact-title"><span data-i18n="contact_title1">Parlem del</span><br/><em data-i18n="contact_title2">teu projecte.</em></h2><p data-i18n="contact_desc">Explica'ns breument què necessites i prepararem una proposta adaptada al teu cas.</p><div class="contact-note"><span class="contact-note-dot"></span><span data-i18n="contact_location">Atenció a Lleida, Catalunya i suport tècnic a distància.</span></div><div class="contact-graphic" aria-hidden="true"><svg viewBox="0 0 260 155" fill="none"><path d="M3 130H255 M30 128L82 39L130 128 M130 128L191 15L251 128 M82 39H191 M63 67H163 M98 94H232" stroke="currentColor" stroke-width="1.2"/><circle cx="191" cy="15" r="6" fill="#b76549"/></svg></div></div>
+      <div class="form-wrap"><form class="inquiry-form" id="inquiry-form" novalidate><div class="form-topline"><span data-i18n="form_heading">SOL·LICITUD DE PRESSUPOST</span><span>↗</span></div><div class="form-grid"><label class="field"><span data-i18n="field_name">Nom i cognoms *</span><input name="name" autocomplete="name" required type="text" placeholder=""/></label><label class="field"><span data-i18n="field_email">Correu electrònic *</span><input name="email" autocomplete="email" required type="email" placeholder=""/></label><label class="field"><span data-i18n="field_service">Servei que necessites *</span><select name="service" id="service-select" required><option value="" data-i18n="field_select">Selecciona un servei</option><option value="canvis-us" data-i18n="s1_select">Canvi d'ús de local</option><option value="reformes" data-i18n="s2_select">Reformes i ampliacions</option><option value="certificats" data-i18n="s3_select">Cèdules i certificats</option><option value="ite" data-i18n="s4_select">Inspecció ITE</option><option value="externalitzacio" data-i18n="s5_select">Externalització tècnica</option><option value="renders" data-i18n="s6_select">Renders 3D</option></select></label><label class="field"><span data-i18n="field_city">Municipi de l'immoble</span><input name="city" autocomplete="address-level2" type="text"/></label><label class="field field-full"><span data-i18n="field_message">Explica'ns el teu projecte *</span><textarea rows="4" required name="message" placeholder=""></textarea></label></div><div class="form-bottom"><p class="form-disclaimer" data-i18n="form_demo">Versió de demostració: aquest formulari encara no envia dades. Cal connectar-lo al sistema de contactes i publicar l'avís legal i de privacitat.</p><button class="button button-dark form-submit" type="submit"><span data-i18n="form_submit">Preparar sol·licitud</span><span class="button-arrow">↗</span></button></div><p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p></form></div></div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-top"><div><a href="#top" class="footer-brand">L'ESTUDI<span>.</span></a><p data-i18n="footer_desc">Arquitectura i serveis tècnics.<br/>Des de Lleida, per a cada projecte.</p></div><div class="footer-links"><a href="#serveis" data-i18n="nav_services">Serveis</a><a href="#metode" data-i18n="nav_method">Com treballem</a><a href="#contacte" data-i18n="nav_contact">Contacte</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> L'ESTUDI — <span data-i18n="footer_provisional">Marca provisional.</span></span><span data-i18n="footer_images">Visualitzacions de referència. No són projectes atribuïts a l'estudi.</span><a href="#top" data-i18n="footer_up">Torna a dalt ↑</a></div></div></footer>
+  <script src="script.js" defer></script>
+  <script type="module" src="immersive.js"></script>
+</body>
+</html>

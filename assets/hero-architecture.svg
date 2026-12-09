@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1150" viewBox="0 0 960 1150">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd7ce"/><stop offset=".62" stop-color="#c4c6bd"/><stop offset="1" stop-color="#b9bbae"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#eee9df"/><stop offset=".48" stop-color="#dbd6ca"/><stop offset="1" stop-color="#b4afa4"/></linearGradient>
+<linearGradient id="wall2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6bfb1"/><stop offset="1" stop-color="#938f83"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#546263"/><stop offset=".42" stop-color="#819193"/><stop offset=".43" stop-color="#3b4b4d"/><stop offset="1" stop-color="#243337"/></linearGradient>
+<linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9c998b"/><stop offset="1" stop-color="#585d52"/></linearGradient>
+<filter id="shadow" x="-20%" y="-30%" width="140%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.57" numOctaves="3" seed="5" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".075"/></feComponentTransfer></filter>
+</defs>
+<rect width="960" height="1150" fill="url(#sky)"/>
+<circle cx="780" cy="265" r="180" fill="#f2eadc" opacity=".26"/>
+<path d="M0 760 C240 714 430 733 615 700 S830 677 960 723 V1150 H0Z" fill="#9c9b8d"/>
+<path d="M0 860 C200 820 450 810 625 788 S800 767 960 793 V1150 H0Z" fill="url(#earth)"/>
+<path d="M65 915 L920 805 L960 860 L210 1015Z" fill="#363c35" opacity=".23" filter="url(#shadow)"/>
+<!-- rear building -->
+<path d="M140 421 L701 359 L866 423 L327 500 Z" fill="#e9e3d8"/>
+<path d="M701 359 L866 423 L869 833 L711 781Z" fill="url(#wall2)"/>
+<path d="M140 421 L701 359 L711 781 L151 844Z" fill="url(#wall)"/>
+<!-- facade sun shadow -->
+<path d="M148 510 L489 471 L485 713 L152 755Z" fill="#faf4e9" opacity=".23"/>
+<path d="M495 458 L703 434 L710 760 L490 785Z" fill="#988f83" opacity=".22"/>
+<!-- upper facade linear slot -->
+<path d="M179 468 L613 420 L614 451 L180 500Z" fill="#b9b2a5" opacity=".75"/>
+<!-- ground glass -->
+<path d="M204 632 L652 582 L659 794 L211 847Z" fill="#1f282b"/>
+<path d="M219 647 L641 600 L647 783 L225 833Z" fill="url(#glass)"/>
+<path d="M300 642 L307 826 M405 628 L412 812 M520 615 L526 799" stroke="#1b2527" stroke-width="10" opacity=".82"/>
+<path d="M228 683 L636 636 M228 727 L641 681" stroke="#cfd3cc" stroke-width="3" opacity=".22"/>
+<path d="M241 656 L345 646 L285 829 L240 829Z" fill="#cfdad4" opacity=".16"/>
+<path d="M465 620 L503 616 L446 802 L405 809Z" fill="#d4ddd5" opacity=".11"/>
+<!-- right dark side -->
+<path d="M709 494 L825 534 L825 751 L714 716Z" fill="#545a54" opacity=".47"/>
+<path d="M719 528 L814 558 L813 743 L722 717Z" fill="#263436"/>
+<path d="M761 541 L766 724" stroke="#99a59d" stroke-width="3" opacity=".55"/>
+<!-- entry stone steps -->
+<path d="M125 850 L723 785 L922 858 L294 951Z" fill="#c5beb1"/>
+<path d="M125 850 L723 785 L922 858 L907 880 L293 973 L124 873Z" fill="#d4cec1"/>
+<path d="M197 884 L742 823" stroke="#a8a296" stroke-width="2" opacity=".6"/>
+<path d="M245 909 L798 849" stroke="#a8a296" stroke-width="2" opacity=".6"/>
+<!-- planters -->
+<path d="M0 868 L200 835 L191 934 L0 966Z" fill="#afa99a"/><path d="M0 868 L200 835 L199 856 L0 893Z" fill="#d6d1c5"/>
+<g stroke="#48584a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M55 856 L55 687 M55 742 L8 691 M55 771 L90 716 M57 811 L110 780"/><path d="M94 856 L90 737 M91 780 L130 736 M88 812 L60 785"/></g>
+<g fill="#526452" opacity=".96"><ellipse cx="52" cy="686" rx="33" ry="71"/><ellipse cx="5" cy="695" rx="25" ry="58"/><ellipse cx="92" cy="714" rx="30" ry="64"/><ellipse cx="125" cy="746" rx="23" ry="48"/><ellipse cx="93" cy="793" rx="26" ry="43"/></g>
+<!-- left slight shadows -->
+<path d="M0 0 L156 0 L152 845 L0 868Z" fill="#ffffff" opacity=".04"/>
+<rect width="960" height="1150" filter="url(#noise)" opacity=".4"/>
+</svg>
