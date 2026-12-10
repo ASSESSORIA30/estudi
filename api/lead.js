@@ -9,7 +9,7 @@ const SERVICES = Object.freeze({
   externalitzacio: "Suport extern a despatxos d'arquitectura",
   renders: 'Renders 3D i visualització arquitectònica'
 });
-const validMessage = (v) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= 2000 && !/[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]/.test(v);
+const validMessage = (v) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= 2000 && !/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(v);
 const validLine = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= max && !/[\x00-\x1f]/.test(v);
 const reply = (res, status, value) => res.status(status).setHeader('Cache-Control', 'no-store').json(value);
 
@@ -34,8 +34,8 @@ module.exports = async function handler(req, res) {
   if (url !== 'https://crm.modulardom.com/api/web/leads') return reply(res, 503, {error:'configuration'});
   const now = new Date();
   const reference = 'W' + now.toISOString().slice(2,10).replace(/-/g,'') + '-' + b.requestId.replace(/-/g,'').slice(0,4).toUpperCase();
-  const notes = "[L'ESTUDI · ARQUITECTURA]\\nServei: " + SERVICES[b.service] +
-    "\\nCodi de servei: " + b.service + "\\nPetició: " + b.message.trim();
+  const notes = "[L'ESTUDI · ARQUITECTURA]\nServei: " + SERVICES[b.service] +
+    "\nCodi de servei: " + b.service + "\nPetició: " + b.message.trim();
   const lead = {
     reference, capturedAt:now.toISOString(), source:'web', kind:'info',
     page:'/arquitectura?servei='+b.service,
